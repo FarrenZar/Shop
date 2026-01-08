@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaGadget Store</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      /* ==============================
+   GLOBAL RESET & VARIABLES
+============================== */
+      :root {
+        --bg-main: #0e0e11;
+        --bg-card: #16161c;
+        --bg-soft: #1f1f28;
+        --accent: #4f9cff;
+        --accent-soft: #2a4f8f;
+        --text-main: #ffffff;
+        --text-soft: #b8b8c7;
+        --success: #4caf50;
+        --danger: #ff4d4d;
+        --warning: #ffb300;
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* ==============================
+   ANIMATIONS & EFFECTS
+============================== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      .slide-in-left {
+        animation: slideInLeft 0.8s ease-out;
+      }
+
+      .slide-in-right {
+        animation: slideInRight 0.8s ease-out;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg-main);
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+      }
+
+      /* ==============================
+   HEADER & NAVBAR
+============================== */
+      header {
+        background: linear-gradient(180deg, #12121a, #0e0e11);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .navbar {
+        max-width: 1400px;
+        margin: auto;
+        padding: 20px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-size: 15px;
+        color: var(--text-soft);
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav-actions button {
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-soft);
+        color: var(--text-main);
+      }
+
+      .nav-actions button:hover {
+        background: var(--accent);
+      }
+
+      /* ==============================
+   HERO SECTION
+============================== */
+      .hero {
+        max-width: 1400px;
+        margin: auto;
+        padding: 80px 40px 60px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: 48px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        color: var(--text-soft);
+        max-width: 520px;
+        margin-bottom: 30px;
+      }
+
+      .hero-text .cta {
+        display: flex;
+        gap: 15px;
+      }
+
+      .hero-text .cta button {
+        padding: 14px 26px;
+        border-radius: var(--radius-md);
+        background: var(--accent);
+        font-size: 16px;
+      }
+
+      .hero-text .cta button.secondary {
+        background: rgb(94, 95, 95);
+      }
+
+      .hero-image {
+        background: radial-gradient(circle at top, #2a2a3a, #0e0e11);
+        padding: 40px;
+        border-radius: var(--radius-lg);
+      }
+      .hero-image img {
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
+      }
+
+      /* ==============================
+   SECTION TITLE
+============================== */
+      .section {
+        max-width: 1400px;
+        margin: auto;
+        padding: 60px 40px;
+      }
+
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .section-title h2 {
+        font-size: 32px;
+      }
+
+      .section-title span {
+        color: var(--accent);
+      }
+
+      /* ==============================
+   PRODUCT GRID
+============================== */
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+      }
+
+      .product-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .product-image {
+        background: linear-gradient(135deg, #1c1c27, #0f0f15);
+        padding: 30px;
+      }
+
+      .product-info {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-info h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .product-info p {
+        font-size: 14px;
+        color: var(--text-soft);
+        margin-bottom: 12px;
+      }
+
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+      }
+
+      .price {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .buy-btn {
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--accent-soft);
+      }
+
+      .buy-btn:hover {
+        background: var(--accent);
+      }
+
+      /* ==============================
+   FOOTER
+============================== */
+      footer {
+        background: #0b0b0f;
+        padding: 60px 40px 40px;
+      }
+
+      .footer-grid {
+        max-width: 1400px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 40px;
+      }
+
+      .footer-grid h4 {
+        margin-bottom: 16px;
+      }
+
+      .footer-grid p,
+      .footer-grid a {
+        font-size: 14px;
+        color: var(--text-soft);
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .footer-bottom {
+        max-width: 1400px;
+        margin: 40px auto 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      /* ==============================
+   TESTIMONIALS SECTION
+============================== */
+      .testimonials {
+        background: linear-gradient(135deg, #1a1a20, #0e0e11);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        padding: 30px;
+        box-shadow: var(--shadow-soft);
+        transition: 0.3s;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .testimonial-content p {
+        font-style: italic;
+        margin-bottom: 20px;
+        color: var(--text-soft);
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .testimonial-author img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .testimonial-author h4 {
+        margin-bottom: 5px;
+        font-size: 16px;
+      }
+
+      .testimonial-author span {
+        font-size: 14px;
+        color: var(--accent);
+      }
+
+      /* ==============================
+   NEWSLETTER SECTION
+============================== */
+      .newsletter {
+        background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+        padding: 80px 40px;
+        text-align: center;
+        color: var(--text-main);
+      }
+
+      .newsletter-content h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .newsletter-content p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .newsletter-form {
+        max-width: 500px;
+        margin: auto;
+        display: flex;
+        gap: 15px;
+      }
+
+      .newsletter-input {
+        flex: 1;
+        padding: 15px 20px;
+        border-radius: var(--radius-md);
+        border: none;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-main);
+      }
+
+      .newsletter-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .newsletter-btn {
+        padding: 15px 30px;
+        border-radius: var(--radius-md);
+        background: var(--text-main);
+        color: var(--accent);
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .newsletter-btn:hover {
+        background: var(--bg-main);
+        transform: scale(1.05);
+      }
+
+      /* ==============================
+   ENHANCED PRODUCT CARDS
+============================== */
+      .product-card:hover .product-image {
+        transform: scale(1.05);
+        transition: 0.3s;
+      }
+
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(79, 156, 255, 0.1),
+          transparent
+        );
+        opacity: 0;
+        transition: 0.3s;
+        border-radius: var(--radius-md);
+      }
+
+      .product-card:hover::before {
+        opacity: 1;
+      }
+
+      .buy-btn {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .buy-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .buy-btn:hover::before {
+        left: 100%;
+      }
+
+      /* ==============================
+   SOCIAL LINKS
+============================== */
+      .social-links {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-soft);
+        transition: 0.3s;
+        font-size: 14px;
+      }
+
+      .social-link:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div data-aos="fade-down" data-aos-duration="500" class="navbar">
+        <div class="logo">NovaGadget</div>
+        <nav class="nav-links">
+          <a href="#">Home</a>
+          <a href="#">Smartphone</a>
+          <a href="#">Tablet</a>
+          <a href="#">Laptop</a>
+          <a href="#">Accessories</a>
+        </nav>
+        <div class="nav-actions">
+          <button>Search</button>
+          <button>Cart (0)</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text slide-in-left">
+        <h1 class="pulse">
+          Premium Gadget Store<br />Modern. Powerful. Reliable.
+        </h1>
+        <p>
+          Temukan smartphone, tablet, dan laptop terbaru dengan desain elegan
+          dan performa tinggi. Semua produk dikurasi untuk kebutuhan modern.
+        </p>
+        <div class="cta">
+          <button>Shop Now</button>
+          <button class="secondary">View Deals</button>
+        </div>
+      </div>
+      <div class="hero-image slide-in-right">
+        <img
+          src="https://awsimages.detik.net.id/community/media/visual/2020/08/02/asus-rog-zephyrus-duo-15.jpeg?w=6000"
+          alt="Gadget"
+        />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Featured <span>Products</span></h2>
+      </div>
+
+      <div class="products">
+        <!-- PRODUCT 1 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone X1</h3>
+            <p>AMOLED Display, 5G Ready</p>
+            <div class="product-meta">
+              <span class="price">Rp 8.999.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone X2 Pro</h3>
+            <p>Flagship Performance</p>
+            <div class="product-meta">
+              <span class="price">Rp 12.499.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab S</h3>
+            <p>11 Inch Display, Stylus Support</p>
+            <div class="product-meta">
+              <span class="price">Rp 6.499.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Ultra</h3>
+            <p>Professional Tablet</p>
+            <div class="product-meta">
+              <span class="price">Rp 9.999.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 5 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Air</h3>
+            <p>Lightweight Productivity Laptop</p>
+            <div class="product-meta">
+              <span class="price">Rp 14.999.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 6 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Pro</h3>
+            <p>High Performance Laptop</p>
+            <div class="product-meta">
+              <span class="price">Rp 19.999.000</span>
+              <button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 7 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Lite</h3>
+            <p>Affordable Smart Choice</p>
+            <div class="product-meta">
+              <span class="price">Rp 3.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 8 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Max</h3>
+            <p>Big Screen Battery Beast</p>
+            <div class="product-meta">
+              <span class="price">Rp 7.499.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 9 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Mini</h3>
+            <p>Compact & Portable</p>
+            <div class="product-meta">
+              <span class="price">Rp 4.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 10 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Student</h3>
+            <p>Everyday Learning Laptop</p>
+            <div class="product-meta">
+              <span class="price">Rp 8.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 11 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Creator</h3>
+            <p>For Design & Editing</p>
+            <div class="product-meta">
+              <span class="price">Rp 22.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 12 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Camera+</h3>
+            <p>Pro Camera System</p>
+            <div class="product-meta">
+              <span class="price">Rp 10.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 13 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Kids</h3>
+            <p>Safe & Educational</p>
+            <div class="product-meta">
+              <span class="price">Rp 3.499.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 14 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Gaming</h3>
+            <p>High FPS Performance</p>
+            <div class="product-meta">
+              <span class="price">Rp 24.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 15 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone SE</h3>
+            <p>Compact & Fast</p>
+            <div class="product-meta">
+              <span class="price">Rp 5.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 16 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Pro Max</h3>
+            <p>Desktop-Class Tablet</p>
+            <div class="product-meta">
+              <span class="price">Rp 13.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 17 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Office</h3>
+            <p>Business Ready</p>
+            <div class="product-meta">
+              <span class="price">Rp 11.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 18 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Ultra</h3>
+            <p>Ultimate Flagship</p>
+            <div class="product-meta">
+              <span class="price">Rp 15.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 19 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Note</h3>
+            <p>Perfect for Notes</p>
+            <div class="product-meta">
+              <span class="price">Rp 7.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 20 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Flex</h3>
+            <p>2-in-1 Convertible</p>
+            <div class="product-meta">
+              <span class="price">Rp 16.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 21 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Eco</h3>
+            <p>Efficient & Durable</p>
+            <div class="product-meta">
+              <span class="price">Rp 4.499.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 22 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaTab Media</h3>
+            <p>Streaming Optimized</p>
+            <div class="product-meta">
+              <span class="price">Rp 6.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 23 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaBook Power</h3>
+            <p>Extreme Multitasking</p>
+            <div class="product-meta">
+              <span class="price">Rp 21.999.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 24 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x220" />
+          </div>
+          <div class="product-info">
+            <h3>NovaPhone Core</h3>
+            <p>Reliable Everyday Phone</p>
+            <div class="product-meta">
+              <span class="price">Rp 3.499.000</span
+              ><button class="buy-btn">Buy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+   TESTIMONIALS SECTION
+============================== -->
+    <section class="section testimonials">
+      <div class="section-title">
+        <h2>What Our <span>Customers Say</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in-up">
+          <div class="testimonial-content">
+            <p>
+              "NovaGadget has the best selection of gadgets. I love my NovaPhone
+              X1!"
+            </p>
+            <div class="testimonial-author">
+              <img src="https://via.placeholder.com/50x50" alt="Customer" />
+              <div>
+                <h4>Evan</h4>
+                <span>Tech Enthusiast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in-up">
+          <div class="testimonial-content">
+            <p>
+              "Fast shipping and excellent customer service. Highly
+              recommended!"
+            </p>
+            <div class="testimonial-author">
+              <img src="https://via.placeholder.com/50x50" alt="Customer" />
+              <div>
+                <h4>Farren</h4>
+                <span>Business Owner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in-up">
+          <div class="testimonial-content">
+            <p>
+              "The NovaBook Pro is a game-changer for my work. Powerful and
+              sleek."
+            </p>
+            <div class="testimonial-author">
+              <img src="https://via.placeholder.com/50x50" alt="Customer" />
+              <div>
+                <h4>Theo</h4>
+                <span>Designer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+   NEWSLETTER SECTION
+============================== -->
+    <section class="newsletter">
+      <div class="newsletter-content">
+        <h2>Stay Updated with Latest Gadgets</h2>
+        <p>
+          Subscribe to our newsletter for exclusive deals and new product
+          launches.
+        </p>
+        <div class="newsletter-form">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="newsletter-input"
+          />
+          <button class="newsletter-btn">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h4>NovaGadget</h4>
+          <p>
+            Premium gadget store with modern design and trusted performance.
+          </p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <a href="#">Smartphones</a>
+          <a href="#">Tablets</a>
+          <a href="#">Laptops</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link instagram">📷 Instagram</a>
+            <a href="#" class="social-link twitter">🐦 Twitter</a>
+            <a href="#" class="social-link youtube">📺 YouTube</a>
+            <a href="#" class="social-link facebook">📘 Facebook</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 NovaGadget. All rights reserved.</div>
+    </footer>
+  </body>
+  <script>
+    AOS.init();
+  </script>
+</html>
